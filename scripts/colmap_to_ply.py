@@ -39,8 +39,10 @@ def read_camera_poses(model_dir):
                 fy = fx
             else:
                 fx, fy, cx, cy = params[:4]
+            
             if min(width, height, fx, fy) <= 0:
-                raise ValueError('Camera dimensions and focal lengths must be positive')
+                continue
+                # raise ValueError('Camera dimensions and focal lengths must be positive')
             intrinsics[camera_id] = [( (u-cx)/fx, (v-cy)/fy, 1.0)
                                      for u, v in [(0, 0), (width, 0), (width, height), (0, height)]]
     cameras = []

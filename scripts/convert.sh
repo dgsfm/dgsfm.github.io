@@ -1,7 +1,10 @@
-python scripts/colmap_to_ply.py \
-    /mnt/personal/aungsith/benchmarks/custom/gwanhwamun_gate/ours_MoGe2_RoMav2_RoMav2/points3D.txt \
-    /mnt/personal/aungsith/benchmarks/custom/gwanhwamun_gate/ours_MoGe2_RoMav2_RoMav2/gwanhwamun_gate.ply \
-    --cameras /mnt/personal/aungsith/benchmarks/custom/gwanhwamun_gate/ours_MoGe2_RoMav2_RoMav2/gwanhwamun_gate.json
+#!/usr/bin/env bash
+set -euo pipefail
 
-cp /mnt/personal/aungsith/benchmarks/custom/gwanhwamun_gate/ours_MoGe2_RoMav2_RoMav2/gwanhwamun_gate.ply ~/projects/dgsfm_website/assets/pointclouds/
-cp /mnt/personal/aungsith/benchmarks/custom/gwanhwamun_gate/ours_MoGe2_RoMav2_RoMav2/gwanhwamun_gate.json ~/projects/dgsfm_website/assets/pointclouds/
+python scripts/colmap_to_ply.py \
+    /mnt/personal/aungsith/benchmarks/custom/itaewon/ours_MoGe1_RoMav2_RoMav2/points3D.txt \
+    /mnt/personal/aungsith/benchmarks/custom/itaewon/ours_MoGe1_RoMav2_RoMav2/itaewon.ply \
+    --cameras /mnt/personal/aungsith/benchmarks/custom/itaewon/ours_MoGe1_RoMav2_RoMav2/itaewon.json
+
+cp /mnt/personal/aungsith/benchmarks/custom/itaewon/ours_MoGe1_RoMav2_RoMav2/itaewon.ply ~/projects/dgsfm_website/assets/pointclouds/
+cp /mnt/personal/aungsith/benchmarks/custom/itaewon/ours_MoGe1_RoMav2_RoMav2/itaewon.json ~/projects/dgsfm_website/assets/pointclouds/

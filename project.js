@@ -2,7 +2,7 @@
 // Leave unavailable publication fields empty; the site will not invent them.
 export const project = {
   title: 'Depth-Guided Scale-Aware Global Structure-from-Motion',
-  venue: 'ACCV · 2026',
+  venue: 'ACCV · 2026· Oral',
   authors: [
     { name: 'Sithu Aung', affiliation: '1' },
     { name: 'Viktor Kocur', affiliation: '2' },
@@ -24,6 +24,56 @@ export const project = {
   url = {https://arxiv.org/abs/2607.09507}
 }`,
   scenes: [
+    {
+      id: 'itaewon', 
+      name: 'Itaewon Main Road', 
+      src: 'assets/pointclouds/itaewon.ply', 
+      cameras: 'assets/pointclouds/itaewon.json', // Optional camera poses.
+      alignment: 'cameras',       // Estimate upright orientation from camera poses.
+      up: 'z',                    // Fallback axis if camera alignment is unavailable.
+      rotation: [0.0, 0.0, 0.0],        // Fallback/manual XYZ rotation, in radians.
+      caption: 'DGSfM with RoMav2.',
+    },
+    {
+      id: 'dancing_house', 
+      name: 'Dancing House', 
+      src: 'assets/pointclouds/dancing_house.ply', 
+      cameras: 'assets/pointclouds/dancing_house.json', // Optional camera poses.
+      alignment: 'cameras',       // Estimate upright orientation from camera poses.
+      up: 'z',                    // Fallback axis if camera alignment is unavailable.
+      rotation: [0.0, 0.0, 0.0],        // Fallback/manual XYZ rotation, in radians.
+      caption: 'DGSfM with RoMav2.',
+    },
+    {
+      id: 'yangon_court', 
+      name: 'Yangon Court', 
+      src: 'assets/pointclouds/yangon_court.ply', 
+      cameras: 'assets/pointclouds/yangon_court.json', // Optional camera poses.
+      alignment: 'cameras',       // Estimate upright orientation from camera poses.
+      up: 'z',                    // Fallback axis if camera alignment is unavailable.
+      rotation: [0.0, 0.0, 0.0],        // Fallback/manual XYZ rotation, in radians.
+      caption: 'DGSfM with RoMav2.',
+    },
+    {
+      id: 'london_bridge', 
+      name: 'London Bridge', 
+      src: 'assets/pointclouds/london_bridge.ply', 
+      cameras: 'assets/pointclouds/london_bridge.json', // Optional camera poses.
+      alignment: 'cameras',       // Estimate upright orientation from camera poses.
+      up: 'z',                    // Fallback axis if camera alignment is unavailable.
+      rotation: [0.0, 0.0, 0.0],        // Fallback/manual XYZ rotation, in radians.
+      caption: 'DGSfM with RoMav2.',
+    },
+    {
+      id: 'golden_rock', 
+      name: 'Golden Rock', 
+      src: 'assets/pointclouds/golden_rock.ply', 
+      cameras: 'assets/pointclouds/golden_rock.json', // Optional camera poses.
+      alignment: 'cameras',       // Estimate upright orientation from camera poses.
+      up: 'z',                    // Fallback axis if camera alignment is unavailable.
+      rotation: [0.0, 0.0, 0.0],        // Fallback/manual XYZ rotation, in radians.
+      caption: 'DGSfM with RoMav2.',
+    },
     {
       id: 'gwanhwamun_gate', 
       name: 'Gwanhwamun Gate', 
@@ -49,26 +99,6 @@ export const project = {
       name: 'Memorial', 
       src: 'assets/pointclouds/memorial.ply', 
       cameras: 'assets/pointclouds/memorial.json', // Optional camera poses.
-      alignment: 'cameras',       // Estimate upright orientation from camera poses.
-      up: 'z',                    // Fallback axis if camera alignment is unavailable.
-      rotation: [0.0, 0.0, 0.0],        // Fallback/manual XYZ rotation, in radians.
-      caption: 'DGSfM with RoMav2.',
-    },
-    {
-      id: 'london_bridge', 
-      name: 'London Bridge', 
-      src: 'assets/pointclouds/london_bridge.ply', 
-      cameras: 'assets/pointclouds/london_bridge.json', // Optional camera poses.
-      alignment: 'cameras',       // Estimate upright orientation from camera poses.
-      up: 'z',                    // Fallback axis if camera alignment is unavailable.
-      rotation: [0.0, 0.0, 0.0],        // Fallback/manual XYZ rotation, in radians.
-      caption: 'DGSfM with RoMav2.',
-    },
-    {
-      id: 'golden_rock', 
-      name: 'Golden Rock', 
-      src: 'assets/pointclouds/golden_rock.ply', 
-      cameras: 'assets/pointclouds/golden_rock.json', // Optional camera poses.
       alignment: 'cameras',       // Estimate upright orientation from camera poses.
       up: 'z',                    // Fallback axis if camera alignment is unavailable.
       rotation: [0.0, 0.0, 0.0],        // Fallback/manual XYZ rotation, in radians.
@@ -126,16 +156,34 @@ export const project = {
       src: 'assets/media/gifs/golden_rock_with_images.gif',
     },
     {
+      title: 'Dancing House',
+      caption: 'DGSfM reconstruction of Internet Image Collection.',
+      type: 'image',
+      src: 'assets/media/gifs/dancing_house_with_images.gif',
+    },
+    {
       title: 'Gwanhwamun Gate',
       caption: 'DGSfM reconstruction of Internet Image Collection.',
       type: 'image',
       src: 'assets/media/gifs/gwanhwamun_gate_with_images.gif',
     },
     {
+      title: 'Yangon Court',
+      caption: 'DGSfM reconstruction of Internet Image Collection.',
+      type: 'image',
+      src: 'assets/media/gifs/yangon_court_with_images.gif',
+    },
+    {
       title: 'Kyoto Tree',
-      caption: 'DGSfM reconstruction of a Video Sequence.',
+      caption: 'DGSfM reconstruction of Self-captured Video Sequence.',
       type: 'image',
       src: 'assets/media/gifs/kyoto_tree_with_images.gif',
+    },
+    {
+      title: 'Itaewon Main Road',
+      caption: 'DGSfM reconstruction of Self-captured Image Collection.',
+      type: 'image',
+      src: 'assets/media/gifs/itaewon_with_images.gif',
     },
     // { title: 'Orbit around the scene', caption: 'Reconstruction turntable', type: 'video', src: '' },
     // { title: 'Move through the reconstruction', caption: 'Camera fly-through', type: 'video', src: '' },

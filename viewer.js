@@ -16,7 +16,8 @@ const MAX_POINTS = 500000;
 const MAX_CAMERA_BYTES = 10 * 1024 * 1024;
 
 async function fetchBytes(url, limit, signal) {
-  const response = await fetch(url, { signal });
+  // Exports can change at the same URL; validate cached PLY and camera data.
+  const response = await fetch(url, { signal, cache: "no-cache" });
   if (!response.ok)
     throw new Error(`Could not load asset (HTTP ${response.status}).`);
   if (Number(response.headers.get("content-length")) > limit) {
