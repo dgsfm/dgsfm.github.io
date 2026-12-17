@@ -1,0 +1,657 @@
+{
+ "groups": [
+  {
+   "label": "ETH3D indoor",
+   "caption": "Qualitative comparison on ETH3D indoor scenes. Cameras are shown in red; the matcher is given in brackets.",
+   "columns": 4,
+   "shown": 2,
+   "scenes": [
+    {
+     "name": "Old Computer",
+     "panels": [
+      {
+       "label": "Ground truth",
+       "src": "assets/media/qual/eth_indoor/old_computer_ground_truth.jpg",
+       "width": 395,
+       "height": 288
+      },
+      {
+       "label": "GLOMAP (LoMa)",
+       "src": "assets/media/qual/eth_indoor/old_computer_glomap_loma.jpg",
+       "width": 395,
+       "height": 271
+      },
+      {
+       "label": "MP-SfM (RoMa)",
+       "src": "assets/media/qual/eth_indoor/old_computer_mp_sfm_roma.jpg",
+       "width": 395,
+       "height": 271
+      },
+      {
+       "label": "DepthAnything3",
+       "src": "assets/media/qual/eth_indoor/old_computer_depthanything3.jpg",
+       "width": 395,
+       "height": 279
+      },
+      {
+       "label": "images",
+       "src": "assets/media/qual/eth_indoor/old_computer_images.jpg",
+       "width": 393,
+       "height": 88
+      },
+      {
+       "label": "VGGT+BA",
+       "src": "assets/media/qual/eth_indoor/old_computer_vggt_ba.jpg",
+       "width": 395,
+       "height": 276
+      },
+      {
+       "label": "DGSfM (LoMa)",
+       "src": "assets/media/qual/eth_indoor/old_computer_dgsfm_loma.jpg",
+       "width": 395,
+       "height": 273
+      },
+      {
+       "label": "DGSfM (RoMa)",
+       "src": "assets/media/qual/eth_indoor/old_computer_dgsfm_roma.jpg",
+       "width": 395,
+       "height": 278
+      }
+     ]
+    },
+    {
+     "name": "Terrains",
+     "panels": [
+      {
+       "label": "Ground truth",
+       "src": "assets/media/qual/eth_indoor/terrains_ground_truth.jpg",
+       "width": 390,
+       "height": 288
+      },
+      {
+       "label": "GLOMAP (LoMa)",
+       "src": "assets/media/qual/eth_indoor/terrains_glomap_loma.jpg",
+       "width": 390,
+       "height": 271
+      },
+      {
+       "label": "MP-SfM (RoMa)",
+       "src": "assets/media/qual/eth_indoor/terrains_mp_sfm_roma.jpg",
+       "width": 390,
+       "height": 271
+      },
+      {
+       "label": "DepthAnything3",
+       "src": "assets/media/qual/eth_indoor/terrains_depthanything3.jpg",
+       "width": 390,
+       "height": 279
+      },
+      {
+       "label": "images",
+       "src": "assets/media/qual/eth_indoor/terrains_images.jpg",
+       "width": 387,
+       "height": 86
+      },
+      {
+       "label": "VGGT+BA",
+       "src": "assets/media/qual/eth_indoor/terrains_vggt_ba.jpg",
+       "width": 390,
+       "height": 276
+      },
+      {
+       "label": "DGSfM (LoMa)",
+       "src": "assets/media/qual/eth_indoor/terrains_dgsfm_loma.jpg",
+       "width": 390,
+       "height": 273
+      },
+      {
+       "label": "DGSfM (RoMa)",
+       "src": "assets/media/qual/eth_indoor/terrains_dgsfm_roma.jpg",
+       "width": 390,
+       "height": 278
+      }
+     ]
+    },
+    {
+     "name": "Exhibition Hall",
+     "panels": [
+      {
+       "label": "Ground truth",
+       "src": "assets/media/qual/eth_indoor/exhibition_hall_ground_truth.jpg",
+       "width": 285,
+       "height": 288
+      },
+      {
+       "label": "GLOMAP (LoMa)",
+       "src": "assets/media/qual/eth_indoor/exhibition_hall_glomap_loma.jpg",
+       "width": 285,
+       "height": 271
+      },
+      {
+       "label": "MP-SfM (RoMa)",
+       "src": "assets/media/qual/eth_indoor/exhibition_hall_mp_sfm_roma.jpg",
+       "width": 285,
+       "height": 271
+      },
+      {
+       "label": "DepthAnything3",
+       "src": "assets/media/qual/eth_indoor/exhibition_hall_depthanything3.jpg",
+       "width": 285,
+       "height": 279
+      },
+      {
+       "label": "images",
+       "src": "assets/media/qual/eth_indoor/exhibition_hall_images.jpg",
+       "width": 281,
+       "height": 84
+      },
+      {
+       "label": "VGGT+BA",
+       "src": "assets/media/qual/eth_indoor/exhibition_hall_vggt_ba.jpg",
+       "width": 285,
+       "height": 276
+      },
+      {
+       "label": "DGSfM (LoMa)",
+       "src": "assets/media/qual/eth_indoor/exhibition_hall_dgsfm_loma.jpg",
+       "width": 285,
+       "height": 273
+      },
+      {
+       "label": "DGSfM (RoMa)",
+       "src": "assets/media/qual/eth_indoor/exhibition_hall_dgsfm_roma.jpg",
+       "width": 285,
+       "height": 278
+      }
+     ]
+    },
+    {
+     "name": "Lounge",
+     "panels": [
+      {
+       "label": "Ground truth",
+       "src": "assets/media/qual/eth_indoor/lounge_ground_truth.jpg",
+       "width": 382,
+       "height": 288
+      },
+      {
+       "label": "GLOMAP (LoMa)",
+       "src": "assets/media/qual/eth_indoor/lounge_glomap_loma.jpg",
+       "width": 382,
+       "height": 271
+      },
+      {
+       "label": "MP-SfM (RoMa)",
+       "src": "assets/media/qual/eth_indoor/lounge_mp_sfm_roma.jpg",
+       "width": 382,
+       "height": 271
+      },
+      {
+       "label": "DepthAnything3",
+       "src": "assets/media/qual/eth_indoor/lounge_depthanything3.jpg",
+       "width": 382,
+       "height": 279
+      },
+      {
+       "label": "images",
+       "src": "assets/media/qual/eth_indoor/lounge_images.jpg",
+       "width": 380,
+       "height": 85
+      },
+      {
+       "label": "VGGT+BA",
+       "src": "assets/media/qual/eth_indoor/lounge_vggt_ba.jpg",
+       "width": 382,
+       "height": 276
+      },
+      {
+       "label": "DGSfM (LoMa)",
+       "src": "assets/media/qual/eth_indoor/lounge_dgsfm_loma.jpg",
+       "width": 382,
+       "height": 273
+      },
+      {
+       "label": "DGSfM (RoMa)",
+       "src": "assets/media/qual/eth_indoor/lounge_dgsfm_roma.jpg",
+       "width": 382,
+       "height": 278
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ETH3D outdoor",
+   "caption": "Qualitative comparison on ETH3D outdoor scenes. Cameras are shown in red; the matcher is given in brackets.",
+   "columns": 4,
+   "shown": 2,
+   "scenes": [
+    {
+     "name": "Facade",
+     "panels": [
+      {
+       "label": "Ground truth",
+       "src": "assets/media/qual/eth_outdoor/facade_ground_truth.jpg",
+       "width": 395,
+       "height": 288
+      },
+      {
+       "label": "GLOMAP (LoMa)",
+       "src": "assets/media/qual/eth_outdoor/facade_glomap_loma.jpg",
+       "width": 395,
+       "height": 271
+      },
+      {
+       "label": "MP-SfM (RoMa)",
+       "src": "assets/media/qual/eth_outdoor/facade_mp_sfm_roma.jpg",
+       "width": 395,
+       "height": 271
+      },
+      {
+       "label": "DepthAnything3",
+       "src": "assets/media/qual/eth_outdoor/facade_depthanything3.jpg",
+       "width": 395,
+       "height": 279
+      },
+      {
+       "label": "images",
+       "src": "assets/media/qual/eth_outdoor/facade_images.jpg",
+       "width": 392,
+       "height": 87
+      },
+      {
+       "label": "VGGT+BA",
+       "src": "assets/media/qual/eth_outdoor/facade_vggt_ba.jpg",
+       "width": 395,
+       "height": 276
+      },
+      {
+       "label": "DGSfM (LoMa)",
+       "src": "assets/media/qual/eth_outdoor/facade_dgsfm_loma.jpg",
+       "width": 395,
+       "height": 277
+      },
+      {
+       "label": "DGSfM (RoMa)",
+       "src": "assets/media/qual/eth_outdoor/facade_dgsfm_roma.jpg",
+       "width": 395,
+       "height": 275
+      }
+     ]
+    },
+    {
+     "name": "Playground",
+     "panels": [
+      {
+       "label": "Ground truth",
+       "src": "assets/media/qual/eth_outdoor/playground_ground_truth.jpg",
+       "width": 393,
+       "height": 288
+      },
+      {
+       "label": "GLOMAP (LoMa)",
+       "src": "assets/media/qual/eth_outdoor/playground_glomap_loma.jpg",
+       "width": 393,
+       "height": 271
+      },
+      {
+       "label": "MP-SfM (RoMa)",
+       "src": "assets/media/qual/eth_outdoor/playground_mp_sfm_roma.jpg",
+       "width": 393,
+       "height": 271
+      },
+      {
+       "label": "DepthAnything3",
+       "src": "assets/media/qual/eth_outdoor/playground_depthanything3.jpg",
+       "width": 393,
+       "height": 279
+      },
+      {
+       "label": "images",
+       "src": "assets/media/qual/eth_outdoor/playground_images.jpg",
+       "width": 393,
+       "height": 88
+      },
+      {
+       "label": "VGGT+BA",
+       "src": "assets/media/qual/eth_outdoor/playground_vggt_ba.jpg",
+       "width": 393,
+       "height": 276
+      },
+      {
+       "label": "DGSfM (LoMa)",
+       "src": "assets/media/qual/eth_outdoor/playground_dgsfm_loma.jpg",
+       "width": 393,
+       "height": 277
+      },
+      {
+       "label": "DGSfM (RoMa)",
+       "src": "assets/media/qual/eth_outdoor/playground_dgsfm_roma.jpg",
+       "width": 393,
+       "height": 275
+      }
+     ]
+    },
+    {
+     "name": "Electro",
+     "panels": [
+      {
+       "label": "Ground truth",
+       "src": "assets/media/qual/eth_outdoor/electro_ground_truth.jpg",
+       "width": 386,
+       "height": 288
+      },
+      {
+       "label": "GLOMAP (LoMa)",
+       "src": "assets/media/qual/eth_outdoor/electro_glomap_loma.jpg",
+       "width": 386,
+       "height": 271
+      },
+      {
+       "label": "MP-SfM (RoMa)",
+       "src": "assets/media/qual/eth_outdoor/electro_mp_sfm_roma.jpg",
+       "width": 386,
+       "height": 271
+      },
+      {
+       "label": "DepthAnything3",
+       "src": "assets/media/qual/eth_outdoor/electro_depthanything3.jpg",
+       "width": 386,
+       "height": 279
+      },
+      {
+       "label": "images",
+       "src": "assets/media/qual/eth_outdoor/electro_images.jpg",
+       "width": 386,
+       "height": 86
+      },
+      {
+       "label": "VGGT+BA",
+       "src": "assets/media/qual/eth_outdoor/electro_vggt_ba.jpg",
+       "width": 386,
+       "height": 276
+      },
+      {
+       "label": "DGSfM (LoMa)",
+       "src": "assets/media/qual/eth_outdoor/electro_dgsfm_loma.jpg",
+       "width": 386,
+       "height": 277
+      },
+      {
+       "label": "DGSfM (RoMa)",
+       "src": "assets/media/qual/eth_outdoor/electro_dgsfm_roma.jpg",
+       "width": 386,
+       "height": 275
+      }
+     ]
+    },
+    {
+     "name": "Boulders",
+     "panels": [
+      {
+       "label": "Ground truth",
+       "src": "assets/media/qual/eth_outdoor/boulders_ground_truth.jpg",
+       "width": 394,
+       "height": 288
+      },
+      {
+       "label": "GLOMAP (LoMa)",
+       "src": "assets/media/qual/eth_outdoor/boulders_glomap_loma.jpg",
+       "width": 394,
+       "height": 271
+      },
+      {
+       "label": "MP-SfM (RoMa)",
+       "src": "assets/media/qual/eth_outdoor/boulders_mp_sfm_roma.jpg",
+       "width": 394,
+       "height": 271
+      },
+      {
+       "label": "DepthAnything3",
+       "src": "assets/media/qual/eth_outdoor/boulders_depthanything3.jpg",
+       "width": 394,
+       "height": 279
+      },
+      {
+       "label": "images",
+       "src": "assets/media/qual/eth_outdoor/boulders_images.jpg",
+       "width": 392,
+       "height": 87
+      },
+      {
+       "label": "VGGT+BA",
+       "src": "assets/media/qual/eth_outdoor/boulders_vggt_ba.jpg",
+       "width": 394,
+       "height": 276
+      },
+      {
+       "label": "DGSfM (LoMa)",
+       "src": "assets/media/qual/eth_outdoor/boulders_dgsfm_loma.jpg",
+       "width": 394,
+       "height": 277
+      },
+      {
+       "label": "DGSfM (RoMa)",
+       "src": "assets/media/qual/eth_outdoor/boulders_dgsfm_roma.jpg",
+       "width": 394,
+       "height": 275
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "IMC2021",
+   "caption": "Qualitative comparison on IMC2021 scenes with different image bags. Cameras are shown in red; the matcher is given in brackets.",
+   "columns": 6,
+   "shown": 3,
+   "scenes": [
+    {
+     "name": "Lincoln Statue",
+     "panels": [
+      {
+       "label": "images",
+       "src": "assets/media/qual/imc21_results/lincoln_statue_images.jpg",
+       "width": 73,
+       "height": 296
+      },
+      {
+       "label": "Ground truth",
+       "src": "assets/media/qual/imc21_results/lincoln_statue_ground_truth.jpg",
+       "width": 204,
+       "height": 296
+      },
+      {
+       "label": "GLOMAP (LoMa)",
+       "src": "assets/media/qual/imc21_results/lincoln_statue_glomap_loma.jpg",
+       "width": 205,
+       "height": 296
+      },
+      {
+       "label": "MP-SfM (RoMa)",
+       "src": "assets/media/qual/imc21_results/lincoln_statue_mp_sfm_roma.jpg",
+       "width": 197,
+       "height": 296
+      },
+      {
+       "label": "DGSfM (LoMa)",
+       "src": "assets/media/qual/imc21_results/lincoln_statue_dgsfm_loma.jpg",
+       "width": 202,
+       "height": 296
+      },
+      {
+       "label": "DGSfM (RoMa)",
+       "src": "assets/media/qual/imc21_results/lincoln_statue_dgsfm_roma.jpg",
+       "width": 199,
+       "height": 296
+      }
+     ]
+    },
+    {
+     "name": "Florence Cathedral",
+     "panels": [
+      {
+       "label": "images",
+       "src": "assets/media/qual/imc21_results/florence_cathedral_images.jpg",
+       "width": 74,
+       "height": 295
+      },
+      {
+       "label": "Ground truth",
+       "src": "assets/media/qual/imc21_results/florence_cathedral_ground_truth.jpg",
+       "width": 204,
+       "height": 295
+      },
+      {
+       "label": "GLOMAP (LoMa)",
+       "src": "assets/media/qual/imc21_results/florence_cathedral_glomap_loma.jpg",
+       "width": 205,
+       "height": 295
+      },
+      {
+       "label": "MP-SfM (RoMa)",
+       "src": "assets/media/qual/imc21_results/florence_cathedral_mp_sfm_roma.jpg",
+       "width": 197,
+       "height": 295
+      },
+      {
+       "label": "DGSfM (LoMa)",
+       "src": "assets/media/qual/imc21_results/florence_cathedral_dgsfm_loma.jpg",
+       "width": 202,
+       "height": 295
+      },
+      {
+       "label": "DGSfM (RoMa)",
+       "src": "assets/media/qual/imc21_results/florence_cathedral_dgsfm_roma.jpg",
+       "width": 199,
+       "height": 295
+      }
+     ]
+    },
+    {
+     "name": "British Museum",
+     "panels": [
+      {
+       "label": "images",
+       "src": "assets/media/qual/imc21_results/british_museum_images.jpg",
+       "width": 73,
+       "height": 201
+      },
+      {
+       "label": "Ground truth",
+       "src": "assets/media/qual/imc21_results/british_museum_ground_truth.jpg",
+       "width": 204,
+       "height": 201
+      },
+      {
+       "label": "GLOMAP (LoMa)",
+       "src": "assets/media/qual/imc21_results/british_museum_glomap_loma.jpg",
+       "width": 205,
+       "height": 201
+      },
+      {
+       "label": "MP-SfM (RoMa)",
+       "src": "assets/media/qual/imc21_results/british_museum_mp_sfm_roma.jpg",
+       "width": 197,
+       "height": 201
+      },
+      {
+       "label": "DGSfM (LoMa)",
+       "src": "assets/media/qual/imc21_results/british_museum_dgsfm_loma.jpg",
+       "width": 202,
+       "height": 201
+      },
+      {
+       "label": "DGSfM (RoMa)",
+       "src": "assets/media/qual/imc21_results/british_museum_dgsfm_roma.jpg",
+       "width": 199,
+       "height": 201
+      }
+     ]
+    },
+    {
+     "name": "London Bridge",
+     "panels": [
+      {
+       "label": "images",
+       "src": "assets/media/qual/imc21_results/london_bridge_images.jpg",
+       "width": 73,
+       "height": 315
+      },
+      {
+       "label": "Ground truth",
+       "src": "assets/media/qual/imc21_results/london_bridge_ground_truth.jpg",
+       "width": 204,
+       "height": 315
+      },
+      {
+       "label": "GLOMAP (LoMa)",
+       "src": "assets/media/qual/imc21_results/london_bridge_glomap_loma.jpg",
+       "width": 205,
+       "height": 315
+      },
+      {
+       "label": "MP-SfM (RoMa)",
+       "src": "assets/media/qual/imc21_results/london_bridge_mp_sfm_roma.jpg",
+       "width": 197,
+       "height": 315
+      },
+      {
+       "label": "DGSfM (LoMa)",
+       "src": "assets/media/qual/imc21_results/london_bridge_dgsfm_loma.jpg",
+       "width": 202,
+       "height": 315
+      },
+      {
+       "label": "DGSfM (RoMa)",
+       "src": "assets/media/qual/imc21_results/london_bridge_dgsfm_roma.jpg",
+       "width": 199,
+       "height": 315
+      }
+     ]
+    },
+    {
+     "name": "Mount Rushmore",
+     "panels": [
+      {
+       "label": "images",
+       "src": "assets/media/qual/imc21_results/mount_rushmore_images.jpg",
+       "width": 73,
+       "height": 315
+      },
+      {
+       "label": "Ground truth",
+       "src": "assets/media/qual/imc21_results/mount_rushmore_ground_truth.jpg",
+       "width": 204,
+       "height": 316
+      },
+      {
+       "label": "GLOMAP (LoMa)",
+       "src": "assets/media/qual/imc21_results/mount_rushmore_glomap_loma.jpg",
+       "width": 205,
+       "height": 316
+      },
+      {
+       "label": "MP-SfM (RoMa)",
+       "src": "assets/media/qual/imc21_results/mount_rushmore_mp_sfm_roma.jpg",
+       "width": 197,
+       "height": 316
+      },
+      {
+       "label": "DGSfM (LoMa)",
+       "src": "assets/media/qual/imc21_results/mount_rushmore_dgsfm_loma.jpg",
+       "width": 202,
+       "height": 316
+      },
+      {
+       "label": "DGSfM (RoMa)",
+       "src": "assets/media/qual/imc21_results/mount_rushmore_dgsfm_roma.jpg",
+       "width": 199,
+       "height": 316
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

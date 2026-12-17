@@ -307,10 +307,10 @@ export async function createViewer(scenes) {
       reset();
       byId("scene-title").textContent = config.name;
       byId("scene-kind").textContent = config.demo
-        ? "SYNTHETIC DEMO"
+        ? "Synthetic demo"
         : config.local
-          ? "LOCAL PREVIEW"
-          : "DGSFM RECONSTRUCTION";
+          ? "Local preview"
+          : "DGSfM reconstruction";
       byId("point-count").textContent =
         `${pos.count.toLocaleString()} points${positions.count > pos.count ? ` · sampled from ${positions.count.toLocaleString()}` : ""}`;
       byId("scene-caption").textContent = config.caption || config.name;

@@ -2,26 +2,26 @@
 // Leave unavailable publication fields empty; the site will not invent them.
 export const project = {
   title: 'Depth-Guided Scale-Aware Global Structure-from-Motion',
-  venue: 'ACCV · 2026· Oral',
+  venue: 'ACCV 2026 (Oral)',
+  award: 'Best Paper Award', // Highlighted badge beside the venue; leave empty to hide it.
   authors: [
-    { name: 'Sithu Aung', affiliation: '1' },
-    { name: 'Viktor Kocur', affiliation: '2' },
-    { name: 'Yaqing Ding', affiliation: '3' },
-    { name: 'Torsten Sattler', affiliation: '4' },
-    { name: 'Zuzana Kukelova', affiliation: '1' },
+    { name: 'Sithu Aung', affiliation: '1', url: 'https://sithu31296.github.io/' },
+    { name: 'Viktor Kocur', affiliation: '2', url: 'https://github.com/kocurvik' },
+    { name: 'Yaqing Ding', affiliation: '3', url: 'https://scholar.google.com/citations?hl=zh-CN&user=DkrdHFgAAAAJ' },
+    { name: 'Torsten Sattler', affiliation: '4', url: 'https://tsattler.github.io/' },
+    { name: 'Zuzana Kukelova', affiliation: '1', url: 'https://cmp.felk.cvut.cz/~kukelova/' },
   ],
-  affiliations: '¹ VRG, FEE, Czech Technical University in Prague · ² FMPH, Comenius University in Bratislava · ³ Southeast University · ⁴ CIIRC, Czech Technical University in Prague',
+  affiliations: '¹ VRG, FEE, Czech Technical University in Prague · ² FMPH, Comenius University in Bratislava · ³ Southeast University · ⁴ CIIRC, Czech Technical University in Prague',
   paperUrl: 'https://arxiv.org/abs/2607.09507',
   codeUrl: 'https://github.com/sithu31296/DGSfM',
   abstract: 'Global Structure-from-Motion (SfM) is an efficient paradigm for recovering camera poses and sparse 3D structure from unordered images. However, its reliance on scale-ambiguous epipolar geometry makes global positioning sensitive to noisy baseline estimates and weak view-graph constraints, while false edges from visually ambiguous pairs can further degrade reconstruction. We propose DGSfM, a depth-aware global SfM pipeline that uses monocular depth maps as a scalable prior while preserving explicit multi-view optimization. For each image pair, we use a depth-aware relative pose solver to convert scale-ambiguous epipolar constraints into scale-aware relative pose constraints. We further improve robustness through view-graph filtering and depth-consistency-based correspondence pruning, which suppress false edges and matches that remain plausible under epipolar geometry alone. Finally, global scale averaging and depth-guided pose-point initialization align monocular depth maps into a common reconstruction scale and provide stable initialization for global positioning and bundle adjustment. Experiments on ETH3D and IMC2021 show that DGSfM consistently improves over strong global SfM baselines across sparse and dense matching front-ends, achieving substantial gains in pose accuracy.',
-  bibtex: `@misc{aung2026dgsfm,
-  title = {DGSfM: Depth-Guided Scale-Aware Global Structure-from-Motion},
-  author = {Sithu Aung and Viktor Kocur and Yaqing Ding and Torsten Sattler and Zuzana Kukelova},
-  year = {2026},
-  eprint = {2607.09507},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.CV},
-  url = {https://arxiv.org/abs/2607.09507}
+  bibtex: `@InProceedings{Aung_2026_ACCV,
+    author    = {Aung, Sithu and Kocur, Viktor and Ding, Yaqing and Sattler, Torsten and Kukelova, Zuzana},
+    title     = {DGSfM: Depth-Guided Scale-Aware Global Structure-from-Motion},
+    booktitle = {Proceedings of the Asian Conference on Computer Vision (ACCV)},
+    month     = {December},
+    year      = {2026},
+    pages     = {50-67}
 }`,
   scenes: [
     {

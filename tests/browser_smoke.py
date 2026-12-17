@@ -28,8 +28,8 @@ with sync_playwright() as p:
     expect(page.locator('#point-count')).to_contain_text('points')
     expect(page.locator('#authors')).to_contain_text('Sithu Aung')
     expect(page.locator('#resource-links a').first).to_have_attribute('href', 'https://arxiv.org/abs/2607.09507')
-    page.locator('.paper-teaser img').scroll_into_view_if_needed()
-    page.locator('.paper-teaser img').evaluate('(img) => img.decode()')
+    page.locator('.paper-figure img').first.scroll_into_view_if_needed()
+    page.locator('.paper-figure img').first.evaluate('(img) => img.decode()')
     page.evaluate('window.scrollTo(0, 0)')
     page.screenshot(path=str(OUT / 'desktop.png'), full_page=True)
     page.locator('#reconstructions').scroll_into_view_if_needed()
@@ -48,7 +48,7 @@ with sync_playwright() as p:
 
     upload(page, 'ascii.ply', ASCII)
     expect(page.locator('#point-count')).to_have_text('3 points')
-    expect(page.locator('#scene-kind')).to_have_text('LOCAL PREVIEW')
+    expect(page.locator('#scene-kind')).to_have_text('Local preview')
     for endian, encoding in [('<', 'binary_little_endian'), ('>', 'binary_big_endian')]:
         payload = HEADER.format(format=encoding).encode() + b''.join(struct.pack(endian + 'fffBBB', *v) for v in [(0,0,0,255,0,0), (1,0,0,0,255,0), (0,1,0,0,0,255)])
         upload(page, encoding + '.ply', payload)
@@ -58,7 +58,7 @@ with sync_playwright() as p:
     expect(page.locator('#viewer-message')).to_contain_text('valid PLY')
     page.locator('#scene-tabs button').first.click()
     expect(page.locator('#viewer-message')).to_be_hidden()
-    expect(page.locator('#scene-kind')).to_have_text('SYNTHETIC DEMO')
+    expect(page.locator('#scene-kind')).to_have_text('Synthetic demo')
     page.locator('#copy-citation').click()
     expect(page.locator('#copy-status')).to_contain_text('Citation')
     assert not errors, errors

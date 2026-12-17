@@ -1,5 +1,6 @@
 import { project } from './project.js';
 import { setupMediaCarousel } from './carousel.js';
+import { mountGallery } from './gallery.js';
 
 const byId = id => document.getElementById(id);
 if (project.title) {
@@ -7,10 +8,14 @@ if (project.title) {
   document.title = `DGSfM | ${project.title}`;
 }
 if (project.venue) byId('venue').textContent = project.venue;
+if (project.award) {
+  byId('award').hidden = false;
+  byId('award-text').textContent = project.award;
+}
 for (const author of project.authors) {
   const element = document.createElement(author.url ? 'a' : 'span');
   element.textContent = author.name;
-  if (author.url) element.href = author.url;
+  if (author.url) { element.href = author.url; element.target = '_blank'; element.rel = 'noopener'; }
   if (author.affiliation) {
     const sup = document.createElement('sup');
     sup.textContent = author.affiliation;
@@ -22,25 +27,25 @@ if (project.affiliations) {
   byId('affiliations').hidden = false;
   byId('affiliations').textContent = project.affiliations;
 }
-if (project.paperUrl) {
+// Paper goes before the in-page 3D viewer link that is already in the HTML, Code after it.
+function resourceLink(label, url) {
+  if (!url) return [];
   const link = document.createElement('a');
   link.className = 'button';
-  link.href = project.paperUrl;
-  link.textContent = 'Read the paper ↗';
-  byId('resource-links').prepend(link);
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.textContent = label;
+  return [link];
 }
-document.querySelectorAll('a[href="https://github.com/sithu31296/DGSfM"]').forEach(a => {
-  a.hidden = !project.codeUrl;
-  if (project.codeUrl) a.href = project.codeUrl;
-});
+byId('resource-links').prepend(...resourceLink('Paper', project.paperUrl));
+byId('resource-links').append(...resourceLink('Code', project.codeUrl));
 if (project.abstract) {
   byId('abstract').textContent = project.abstract;
-  byId('abstract-note').hidden = true;
 }
 if (project.bibtex) {
   byId('citation-box').hidden = false;
   byId('bibtex').textContent = project.bibtex.trim();
-  byId('citation-note').textContent = 'If you find this work useful, please cite our paper.';
   byId('copy-citation').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(project.bibtex.trim());
@@ -76,7 +81,7 @@ for (const media of project.media) {
   } else {
     const placeholder = document.createElement('div');
     placeholder.className = 'media-placeholder';
-    placeholder.innerHTML = '<span class="play-symbol" aria-hidden="true">▷</span><p>RECONSTRUCTION VIDEO COMING SOON</p>';
+    placeholder.innerHTML = '<span class="play-symbol" aria-hidden="true">▷</span><p>Reconstruction video coming soon</p>';
     figure.append(placeholder);
   }
   const caption = document.createElement('figcaption');
@@ -86,6 +91,13 @@ for (const media of project.media) {
   byId('media-gallery').append(figure);
 }
 setupMediaCarousel();
+mountGallery(byId('gallery-grid')).catch(error => {
+  console.error(error);
+  const message = document.createElement('p');
+  message.className = 'qual-caption';
+  message.textContent = 'The qualitative comparison could not be loaded.';
+  byId('gallery-grid').replaceChildren(message);
+});
 
 // Keep the viewer on the same asset revision as the page entry point.
 // This avoids loading old toolbar bindings after the HTML controls change.

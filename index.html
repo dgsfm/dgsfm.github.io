@@ -7,138 +7,198 @@
       name="description"
       content="DGSfM: Depth-Guided Scale-Aware Global Structure-from-Motion. Explore the method and interactive 3D reconstructions."
     />
-    <meta name="theme-color" content="#faf9f6" />
+    <meta name="theme-color" content="#ffffff" />
     <meta
       property="og:title"
       content="DGSfM — Depth-Guided Scale-Aware Global Structure-from-Motion"
     />
     <meta
       property="og:description"
-      content="From unordered images to a coherent 3D reconstruction, guided by depth."
+      content="Best Paper Award, ACCV 2026. From unordered images to a coherent 3D reconstruction, guided by depth."
     />
     <meta property="og:type" content="website" />
     <title>DGSfM | Depth-Guided Scale-Aware Global Structure-from-Motion</title>
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=20260925-method-poses-6" />
+    <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon-32.png?v=2" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@500;700&family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=20261217-keystone-style-5" />
     <script type="importmap">
       { "imports": { "three": "./assets/vendor/three/three.module.min.js" } }
     </script>
-    <script type="module" src="app.js?v=20261002-ply-cache-7"></script>
+    <script type="module" src="app.js?v=20261217-keystone-style-5"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <nav class="nav wrap" aria-label="Main navigation">
-        <a class="wordmark" href="#"
-          >DG<span>SfM</span></span
-        ></a>
-        <div class="nav-links">
-          <a href="#overview">Overview</a><a href="#method">Method</a
-          ><a href="#reconstructions">Reconstructions</a
-          ><a href="#citation">Citation</a>
-        </div>
-        <a class="nav-code" href="https://github.com/sithu31296/DGSfM"
-          >Code <span aria-hidden="true">↗</span></a
-        >
-      </nav>
-    </header>
     <main id="main">
-      <section class="hero wrap" aria-labelledby="paper-title">
-        <p class="eyebrow">
-          <span class="status-dot"></span>
-          <span id="venue">A RESEARCH PROJECT IN 3D VISION</span>
-        </p>
-        <h1 id="paper-title">
-          <span class="title-brand">DGSfM</span
-          ><span id="paper-subtitle"
-            >Depth-Guided Scale-Aware<br />Global Structure-from-Motion</span
-          >
-        </h1>
-        <div id="authors" class="authors"></div>
-        <p id="affiliations" class="affiliations" hidden></p>
-        <p class="hero-description" id="tagline">
-          <!-- From unordered images to a coherent 3D reconstruction.<br />Guided by
-          depth. Optimized globally. -->
-          A monocular geometry as a scalable prior for global SfM.
-        </p>
-        <div class="resource-links" id="resource-links">
-          <a class="button primary" href="#reconstructions"
-            >Explore in 3D <span aria-hidden="true">↗</span></a
-          ><a class="button" href="https://github.com/sithu31296/DGSfM"
-            >View code <span aria-hidden="true">↗</span></a
-          >
+      <header class="title-block wrap narrow">
+        <h1><span class="method-name">DGSfM</span>: <span id="paper-subtitle">Depth-Guided Scale-Aware Global Structure-from-Motion</span></h1>
+        <div class="authors" id="authors"></div>
+        <p class="affiliations" id="affiliations" hidden></p>
+        <div class="venue-row">
+          <p class="venue" id="venue"></p>
+          <p class="award" id="award" hidden>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v1a4 4 0 0 0 4 4M17 5h4v1a4 4 0 0 1-4 4M12 14v4M8 21h8M9.5 21c0-2 1-3 2.5-3s2.5 1 2.5 3" /></svg>
+            <span id="award-text"></span>
+          </p>
         </div>
-        <div class="hero-rule">
-          <span>MonoDepth → Scaled Relative Pose → GLOMAP</span><span>SCROLL TO EXPLORE ↓</span>
+        <div class="resource-links" id="resource-links">
+          <a class="button" href="#reconstructions">3D viewer</a>
+        </div>
+      </header>
+
+      <section class="wrap" aria-label="Reconstruction gallery">
+        <p class="tagline" id="tagline">A monocular geometry as a scalable prior for global SfM.</p>
+        <div
+          id="media-carousel"
+          class="media-carousel"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Reconstruction videos and GIFs"
+        >
+          <p class="sr-only" id="media-help">
+            Swipe or scroll horizontally to browse. When the gallery is focused,
+            use the Left and Right arrow keys, or Home and End.
+          </p>
+          <div
+            id="media-gallery"
+            class="media-gallery"
+            tabindex="0"
+            aria-label="Reconstruction media"
+            aria-describedby="media-help"
+          ></div>
+          <div class="carousel-controls" id="media-controls">
+            <button
+              class="carousel-arrow"
+              id="media-previous"
+              type="button"
+              aria-label="Previous media"
+              aria-controls="media-gallery"
+            >
+              <span aria-hidden="true">←</span>
+            </button>
+            <div
+              class="carousel-indicators"
+              id="media-indicators"
+              role="group"
+              aria-label="Choose a media slide"
+            ></div>
+            <span
+              class="carousel-position"
+              id="media-position"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            ></span>
+            <button
+              class="carousel-arrow"
+              id="media-next"
+              type="button"
+              aria-label="Next media"
+              aria-controls="media-gallery"
+            >
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
         </div>
       </section>
 
-      <div
-        id="media-carousel"
-        class="wrap media-carousel hero-carousel"
-        role="region"
-        aria-roledescription="carousel"
-        aria-label="Reconstruction videos and GIFs"
-      >
-        <p class="sr-only" id="media-help">
-          Swipe or scroll horizontally to browse. When the gallery is focused,
-          use the Left and Right arrow keys, or Home and End.
-        </p>
-        <div
-          id="media-gallery"
-          class="media-gallery"
-          tabindex="0"
-          aria-label="Reconstruction media"
-          aria-describedby="media-help"
-        ></div>
-        <div class="carousel-controls" id="media-controls">
-          <button
-            class="carousel-arrow"
-            id="media-previous"
-            type="button"
-            aria-label="Previous media"
-            aria-controls="media-gallery"
-          >
-            <span aria-hidden="true">←</span>
-          </button>
-          <div
-            class="carousel-indicators"
-            id="media-indicators"
-            role="group"
-            aria-label="Choose a media slide"
-          ></div>
-          <span
-            class="carousel-position"
-            id="media-position"
-            role="status"
-            aria-live="polite"
-            aria-atomic="true"
-          ></span>
-          <button
-            class="carousel-arrow"
-            id="media-next"
-            type="button"
-            aria-label="Next media"
-            aria-controls="media-gallery"
-          >
-            <span aria-hidden="true">→</span>
-          </button>
+      <section class="wrap narrow" id="overview">
+        <h2>Abstract</h2>
+        <div class="abstract">
+          <p id="abstract"></p>
         </div>
-      </div>
-      <section
-        id="reconstructions"
-        class="wrap viewer-section"
-        aria-labelledby="viewer-heading"
-      >
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">RECONSTRUCTION EXPLORER</p>
-            <h2 id="viewer-heading">Semi-Dense Point Cloud. Accurate Cameras.</h2>
-          </div>
-          <span class="live-badge"
-            ><span class="status-dot"></span> Interactive 3D</span
-          >
-        </div>
+      </section>
+
+      <section class="wrap" id="method">
+        <h2>Method overview</h2>
+        <ol class="pipeline">
+          <li>
+            <div class="pipeline-art image-art" role="img" aria-label="Overlapping input photographs from the paper's overview">
+              <svg class="photo-card" viewBox="61 121 299 228" aria-hidden="true">
+                <defs><clipPath id="method-photo-0"><rect x="61" y="121" width="299" height="228" /></clipPath></defs>
+                <image href="assets/media/dgsfm_overview.png" width="2426" height="1152" clip-path="url(#method-photo-0)" />
+              </svg>
+              <svg class="photo-card" viewBox="62 366 299 228" aria-hidden="true">
+                <defs><clipPath id="method-photo-1"><rect x="62" y="366" width="299" height="228" /></clipPath></defs>
+                <image href="assets/media/dgsfm_overview.png" width="2426" height="1152" clip-path="url(#method-photo-1)" />
+              </svg>
+              <svg class="photo-card" viewBox="62 605 299 228" aria-hidden="true">
+                <defs><clipPath id="method-photo-2"><rect x="62" y="605" width="299" height="228" /></clipPath></defs>
+                <image href="assets/media/dgsfm_overview.png" width="2426" height="1152" clip-path="url(#method-photo-2)" />
+              </svg>
+            </div>
+            <h3>Image collection</h3>
+            <p>Unordered views of a scene.</p>
+          </li>
+          <li>
+            <div class="pipeline-art depth-art" role="img" aria-label="Two real landmark photos connected by feature matches, layered above the depth map from the overview">
+              <svg class="matches-card" viewBox="0 0 180 68" aria-hidden="true">
+                <!-- SIFT matches from these overview crops, ratio-filtered and checked with RANSAC. -->
+                <defs>
+                  <clipPath id="method-match-left"><rect x="61" y="121" width="299" height="228" /></clipPath>
+                  <clipPath id="method-match-right"><rect x="62" y="605" width="299" height="228" /></clipPath>
+                </defs>
+                <svg x="3" y="5" width="76" height="58" viewBox="61 121 299 228">
+                  <image href="assets/media/dgsfm_overview.png" width="2426" height="1152" clip-path="url(#method-match-left)" />
+                </svg>
+                <svg x="101" y="5" width="76" height="58" viewBox="62 605 299 228">
+                  <image href="assets/media/dgsfm_overview.png" width="2426" height="1152" clip-path="url(#method-match-right)" />
+                </svg>
+                <g stroke="#f1cd78" stroke-width="1" fill="#f1cd78">
+                  <path d="M32.00 54.34 L123.97 56.42" fill="none" opacity=".9" />
+                  <circle cx="32.00" cy="54.34" r="1.5" /><circle cx="123.97" cy="56.42" r="1.5" />
+                </g>
+                <g stroke="#8fd9c4" stroke-width="1" fill="#8fd9c4">
+                  <path d="M45.58 36.68 L146.52 20.09" fill="none" opacity=".9" />
+                  <circle cx="45.58" cy="36.68" r="1.5" /><circle cx="146.52" cy="20.09" r="1.5" />
+                </g>
+                <g stroke="#d5dfa5" stroke-width="1" fill="#d5dfa5">
+                  <path d="M53.44 56.94 L159.72 60.24" fill="none" opacity=".9" />
+                  <circle cx="53.44" cy="56.94" r="1.5" /><circle cx="159.72" cy="60.24" r="1.5" />
+                </g>
+                <g stroke="#91cfe3" stroke-width="1" fill="#91cfe3">
+                  <path d="M43.39 52.18 L142.89 51.22" fill="none" opacity=".9" />
+                  <circle cx="43.39" cy="52.18" r="1.5" /><circle cx="142.89" cy="51.22" r="1.5" />
+                </g>
+                <g stroke="#eab593" stroke-width="1" fill="#eab593">
+                  <path d="M34.93 44.23 L127.75 36.56" fill="none" opacity=".9" />
+                  <circle cx="34.93" cy="44.23" r="1.5" /><circle cx="127.75" cy="36.56" r="1.5" />
+                </g>
+              </svg>
+              <svg class="depth-card" viewBox="542 426 214 147" aria-hidden="true">
+                <defs><clipPath id="method-depth"><rect x="542" y="426" width="214" height="147" /></clipPath></defs>
+                <image href="assets/media/dgsfm_overview.png" width="2426" height="1152" clip-path="url(#method-depth)" />
+              </svg>
+            </div>
+            <h3>Depth &amp; correspondences</h3>
+            <p>Monocular depth and sparse or dense matches.</p>
+          </li>
+          <li>
+            <div class="pipeline-art pose-art" role="img" aria-label="Two camera cones and lifted cathedral point clouds, with the gold camera and cropped cloud turned together around the vertical Z axis and corresponding points connected">
+              <img src="assets/media/relative-poses-illustration.svg" width="170" height="120" alt="" />
+            </div>
+            <h3>Relative poses</h3>
+            <p>Depth-aware pose estimation and view-graph filtering.</p>
+          </li>
+          <li>
+            <div class="pipeline-art cloud-art" role="img" aria-label="A stylized point cloud preserving the cathedral reconstruction's shape and spires, surrounded by camera cones">
+              <img src="assets/media/reconstruction-illustration.svg" width="170" height="120" alt="" />
+            </div>
+            <h3>Global reconstruction</h3>
+            <p>Scaled-depth guided optimization and COLMAP export.</p>
+          </li>
+        </ol>
+        <figure class="paper-figure">
+          <img src="assets/media/dgsfm_overview.png" width="2426" height="1152" alt="DGSfM pipeline: depth-aware relative pose estimation, view-graph filtering, global scale averaging, depth-guided pose-point initialization, global positioning, and bundle adjustment" loading="lazy" />
+          <figcaption>The DGSfM pipeline. <a href="https://arxiv.org/html/2607.09507v1#S3.F2">Figure 2 from the paper</a></figcaption>
+        </figure>
+      </section>
+
+      <section class="wrap" id="reconstructions">
+        <h2>Interactive reconstructions</h2>
         <div class="viewer-shell" id="viewer-shell">
           <div class="viewer-topbar">
             <div
@@ -147,11 +207,10 @@
               role="group"
               aria-label="Choose a scene"
             ></div>
-            <span class="viewer-top-label">POINT CLOUD VIEWER</span>
           </div>
           <div id="point-viewer" class="point-viewer">
             <div class="scene-overlay">
-              <span id="scene-kind" class="small-badge">RECONSTRUCTION DEMO</span>
+              <span id="scene-kind" class="small-badge"></span>
               <h3 id="scene-title">Scene</h3>
               <p id="point-count"></p>
             </div>
@@ -224,10 +283,7 @@
           </div>
         </div>
         <div class="viewer-caption">
-          <p id="scene-caption">
-            Synthetic architectural geometry demonstrates the viewer. This is
-            not a DGSfM result.
-          </p>
+          <p id="scene-caption"></p>
           <div class="local-files">
             <label class="upload-label" for="point-file"
               >Open your .ply <span aria-hidden="true">↗</span
@@ -251,300 +307,36 @@
         <p class="local-note">
           Local files stay in your browser. Touch: one finger to orbit, two to
           zoom or pan. Keyboard: focus the viewer and use arrow keys to orbit,
-          +/− to zoom.
+          <span class="nowrap">+/−</span> to zoom.
         </p>
       </section>
 
-      <section
-        id="overview"
-        class="section wrap"
-        aria-labelledby="overview-heading"
-      >
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">01 / OVERVIEW</p>
-            <h2 id="overview-heading">Bringing depth into the picture.</h2>
-          </div>
-        </div>
-        <div class="overview-layout">
-          <p class="large-copy">
-            A global view of geometry,<br />with depth as a guide.
-          </p>
-          <div class="abstract">
-            <p id="abstract">
-              DGSfM reconstructs a scene from an unordered image collection. It
-              combines monocular depth, local or dense image correspondences,
-              depth-aware relative pose estimation, and scaled-depth guided
-              global optimization to produce a COLMAP-format reconstruction.
-            </p>
-            <p class="muted" id="abstract-note">
-              Project overview based on the implementation. The paper abstract
-              will be added with the publication.
-            </p>
-          </div>
-        </div>
-        <div class="highlights">
-          <article>
-            <span class="card-number">01</span>
-            <h3>Depth-guided geometry</h3>
-            <p>
-              Monocular depth provides geometric information alongside image
-              correspondences.
-            </p>
-          </article>
-          <article>
-            <span class="card-number">02</span>
-            <h3>Scale-aware optimization</h3>
-            <p>
-              Scaled-depth constraints guide global optimization of the
-              reconstruction.
-            </p>
-          </article>
-          <article>
-            <span class="card-number">03</span>
-            <h3>Scaled reconstruction</h3>
-            <p>
-              <!-- An unordered image collection becomes a reconstruction in standard
-              COLMAP format. -->
-              A COLMAP model with a common reconstruction scale via metric depth.
-            </p>
-          </article>
-        </div>
+      <section class="wrap" id="results">
+        <h2>Quantitative results</h2>
+        <figure class="paper-figure">
+          <img src="assets/media/dgsfm_table1.png" width="1880" height="1456" alt="Table of multi-view camera pose estimation results on ETH3D and IMC2021, comparing DGSfM with other methods across feature and matching front-ends" loading="lazy" />
+          <figcaption><strong>Multi-view camera pose estimation on ETH3D and IMC2021.</strong>
+            Comparison against traditional SfM (incremental (I) and global (G)), feature refinement and dense-matching-based
+            methods (R), monodepth-based approaches (D), and feed-forward 3D reconstruction approaches (F) across different
+            feature and matching front-ends. <a href="https://arxiv.org/html/2607.09507v1#S4.T1">Table 1 from the paper</a></figcaption>
+        </figure>
       </section>
 
-      <section id="method" class="method-section">
-        <div class="wrap section">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">02 / THE METHOD</p>
-              <h2>A path from pixels to structure.</h2>
-            </div>
-            <p class="section-aside">
-              Local observations.<br />Globally consistent geometry.
-            </p>
-          </div>
-          <ol class="pipeline">
-            <li>
-              <div class="pipeline-art image-art" role="img" aria-label="Overlapping input photographs from the paper's overview">
-                <svg class="photo-card" viewBox="61 121 299 228" aria-hidden="true">
-                  <defs><clipPath id="method-photo-0"><rect x="61" y="121" width="299" height="228" /></clipPath></defs>
-                  <image href="assets/media/dgsfm_overview.png" width="2426" height="1152" clip-path="url(#method-photo-0)" />
-                </svg>
-                <svg class="photo-card" viewBox="62 366 299 228" aria-hidden="true">
-                  <defs><clipPath id="method-photo-1"><rect x="62" y="366" width="299" height="228" /></clipPath></defs>
-                  <image href="assets/media/dgsfm_overview.png" width="2426" height="1152" clip-path="url(#method-photo-1)" />
-                </svg>
-                <svg class="photo-card" viewBox="62 605 299 228" aria-hidden="true">
-                  <defs><clipPath id="method-photo-2"><rect x="62" y="605" width="299" height="228" /></clipPath></defs>
-                  <image href="assets/media/dgsfm_overview.png" width="2426" height="1152" clip-path="url(#method-photo-2)" />
-                </svg>
-              </div>
-              <span class="step">01 / INPUT</span>
-              <h3>Image collection</h3>
-              <p>Unordered views of a scene.</p>
-            </li>
-            <li>
-              <div class="pipeline-art depth-art" role="img" aria-label="Two real landmark photos connected by feature matches, layered above the depth map from the overview">
-                <svg class="matches-card" viewBox="0 0 180 68" aria-hidden="true">
-                  <!-- SIFT matches from these overview crops, ratio-filtered and checked with RANSAC. -->
-                  <defs>
-                    <clipPath id="method-match-left"><rect x="61" y="121" width="299" height="228" /></clipPath>
-                    <clipPath id="method-match-right"><rect x="62" y="605" width="299" height="228" /></clipPath>
-                  </defs>
-                  <svg x="3" y="5" width="76" height="58" viewBox="61 121 299 228">
-                    <image href="assets/media/dgsfm_overview.png" width="2426" height="1152" clip-path="url(#method-match-left)" />
-                  </svg>
-                  <svg x="101" y="5" width="76" height="58" viewBox="62 605 299 228">
-                    <image href="assets/media/dgsfm_overview.png" width="2426" height="1152" clip-path="url(#method-match-right)" />
-                  </svg>
-                  <g stroke="#f1cd78" stroke-width="1" fill="#f1cd78">
-                    <path d="M32.00 54.34 L123.97 56.42" fill="none" opacity=".9" />
-                    <circle cx="32.00" cy="54.34" r="1.5" /><circle cx="123.97" cy="56.42" r="1.5" />
-                  </g>
-                  <g stroke="#8fd9c4" stroke-width="1" fill="#8fd9c4">
-                    <path d="M45.58 36.68 L146.52 20.09" fill="none" opacity=".9" />
-                    <circle cx="45.58" cy="36.68" r="1.5" /><circle cx="146.52" cy="20.09" r="1.5" />
-                  </g>
-                  <g stroke="#d5dfa5" stroke-width="1" fill="#d5dfa5">
-                    <path d="M53.44 56.94 L159.72 60.24" fill="none" opacity=".9" />
-                    <circle cx="53.44" cy="56.94" r="1.5" /><circle cx="159.72" cy="60.24" r="1.5" />
-                  </g>
-                  <g stroke="#91cfe3" stroke-width="1" fill="#91cfe3">
-                    <path d="M43.39 52.18 L142.89 51.22" fill="none" opacity=".9" />
-                    <circle cx="43.39" cy="52.18" r="1.5" /><circle cx="142.89" cy="51.22" r="1.5" />
-                  </g>
-                  <g stroke="#eab593" stroke-width="1" fill="#eab593">
-                    <path d="M34.93 44.23 L127.75 36.56" fill="none" opacity=".9" />
-                    <circle cx="34.93" cy="44.23" r="1.5" /><circle cx="127.75" cy="36.56" r="1.5" />
-                  </g>
-                </svg>
-                <svg class="depth-card" viewBox="542 426 214 147" aria-hidden="true">
-                  <defs><clipPath id="method-depth"><rect x="542" y="426" width="214" height="147" /></clipPath></defs>
-                  <image href="assets/media/dgsfm_overview.png" width="2426" height="1152" clip-path="url(#method-depth)" />
-                </svg>
-              </div>
-              <span class="step">02 / PRIORS</span>
-              <h3>Depth & correspondences</h3>
-              <p>Monocular depth and sparse or dense matches.</p>
-            </li>
-            <li>
-              <div class="pipeline-art pose-art" role="img" aria-label="Two camera cones and lifted cathedral point clouds, with the gold camera and cropped cloud turned together around the vertical Z axis and corresponding points connected">
-                <img src="assets/media/relative-poses-illustration.svg" width="170" height="120" alt="" />
-              </div>
-              <span class="step">03 / GEOMETRY</span>
-              <h3>Relative poses</h3>
-              <p>Depth-aware pose estimation and view-graph filtering.</p>
-            </li>
-            <li>
-              <div class="pipeline-art cloud-art" role="img" aria-label="A stylized point cloud preserving the cathedral reconstruction's shape and spires, surrounded by camera cones">
-                <img src="assets/media/reconstruction-illustration.svg" width="170" height="120" alt="" />
-              </div>
-              <span class="step">04 / OPTIMIZATION</span>
-              <h3>Global reconstruction</h3>
-              <p>Scaled-depth guided optimization and COLMAP export.</p>
-            </li>
-          </ol>
-          <figure class="paper-figure">
-            <img
-              src="assets/media/dgsfm_overview.png"
-              width="971"
-              height="461"
-              alt="DGSfM pipeline: depth-aware relative pose estimation, view-graph filtering, global scale averaging, depth-guided pose-point initialization, global positioning, and bundle adjustment"
-              loading="lazy"
-            />
-            <figcaption>
-              The DGSfM pipeline.
-              <a href="https://arxiv.org/html/2607.09507v1#S3.F2"
-                >Figure 2 from the paper ↗</a
-              >
-            </figcaption>
-          </figure>
-        </div>
+      <section class="wrap" id="qualitative">
+        <h2>Qualitative results</h2>
+        <div id="gallery-grid"></div>
       </section>
 
-      <section id="results" class="section wrap">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">03 / RESULTS</p>
-            <h2>Reconstruction, in a little more detail.</h2>
-          </div>
-        </div>
-        <figure class="paper-figure result-figure paper-teaser">
-          <img
-            src="assets/media/dgsfm_fig1.png"
-            alt="DGSfM reconstructions using RoMa matches on full image sets from IMC2021"
-            width="817"
-            height="275"
-            loading="lazy"
-          />
-          <figcaption>
-            <strong>From image collections to 3D.</strong> DGSfM reconstructions
-            using RoMa matches on IMC2021.
-            <a href="https://arxiv.org/html/2607.09507v1#S1.F1"
-              >Figure 1 from the paper ↗</a
-            >
-          </figcaption>
-        </figure>
-        <figure class="paper-figure result-figure">
-          <img
-            src="assets/media/dgsfm_table1.png"
-            width="759"
-            height="435"
-            alt="Qualitative reconstruction results from the DGSfM paper on ETH3D"
-            loading="lazy"
-          />
-          <figcaption>
-            <strong>Multi-View Camera Pose Estimation on ETH-3D and IMC-2021.</strong>
-Compare against traditional SfM (incremental (I) and global
-(G)), feature refinement and dense-matching-based methods (R), monodep-based approaches (D), and feed-forward 3D reconstruction approaches (F) across
-different feature and matching front-ends.
-            <a href="https://arxiv.org/html/2607.09507v1#S4.F1"
-              >Table 1 from the paper ↗</a
-            >
-          </figcaption>
-        </figure>
-        <figure class="paper-figure result-figure">
-          <img
-            src="assets/media/eth_indoor.png"
-            width="759"
-            height="435"
-            alt="Qualitative reconstruction results from the DGSfM paper on ETH3D"
-            loading="lazy"
-          />
-          <figcaption>
-            Qualitative comparison on ETH3D indoor scenes.
-            <!-- <a href="https://arxiv.org/html/2607.09507v1#S4.F3"
-              >Figure 3 from the paper ↗</a
-            > -->
-          </figcaption>
-        </figure>
-        <figure class="paper-figure result-figure">
-          <img
-            src="assets/media/eth_outdoor.png"
-            width="759"
-            height="435"
-            alt="Qualitative reconstruction results from the DGSfM paper on ETH3D"
-            loading="lazy"
-          />
-          <figcaption>
-            Qualitative comparison on ETH3D outdoor scenes.
-            <!-- <a href="https://arxiv.org/html/2607.09507v1#S4.F3"
-              >Figure 3 from the paper ↗</a
-            > -->
-          </figcaption>
-        </figure>
-        <figure class="paper-figure result-figure">
-          <img
-            src="assets/media/imc21_results.png"
-            width="759"
-            height="435"
-            alt="Qualitative reconstruction results from the DGSfM paper on ETH3D"
-            loading="lazy"
-          />
-          <figcaption>
-            Qualitative comparison on IMC2021 scenes with different image bags.
-            <!-- <a href="https://arxiv.org/html/2607.09507v1#S4.F3"
-              >Figure 3 from the paper ↗</a
-            > -->
-          </figcaption>
-        </figure>
-      </section>
-      <section id="citation" class="section wrap citation-section">
-        <div>
-          <p class="eyebrow">04 / REFERENCE</p>
-          <h2>Build on this work.</h2>
-          <p id="citation-note" class="muted">
-            Publication details and the paper citation will be added here.
-          </p>
-        </div>
+      <section class="wrap narrow" id="citation">
+        <h2>BibTeX</h2>
         <div class="citation-box" id="citation-box" hidden>
-          <div class="citation-header">
-            <span>BibTeX</span
-            ><button id="copy-citation" type="button">Copy citation</button>
-          </div>
+          <button id="copy-citation" type="button">Copy</button>
           <pre><code id="bibtex"></code></pre>
-          <p id="copy-status" role="status"></p>
         </div>
-        <a
-          class="button"
-          id="citation-code"
-          href="https://github.com/sithu31296/DGSfM"
-          >Explore the code ↗</a
-        >
+        <p id="copy-status" role="status"></p>
       </section>
     </main>
-    <footer class="wrap">
-      <a class="wordmark" href="#"
-        >DG<span>SfM</span></span
-      ></a>
-      <p>Depth-Guided Scale-Aware Global Structure-from-Motion</p>
-      <a href="https://ac5113.github.io/MILO/">Layout inspired by MILO ↗</a>
-    </footer>
-    <noscript
-      ><p class="noscript">
-        Enable JavaScript to use the interactive viewer and load the media
-        gallery.
-      </p></noscript
-    >
+
+    <noscript><p class="noscript">Enable JavaScript to use the interactive viewer and load the media gallery.</p></noscript>
   </body>
 </html>

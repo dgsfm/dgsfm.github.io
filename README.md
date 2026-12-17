@@ -1,6 +1,6 @@
 # DGSfM project website
 
-A responsive, static academic website for **DGSfM: Depth-Guided Scale-Aware Global Structure-from-Motion**, inspired by [MILO](https://ac5113.github.io/MILO/). Paper metadata comes from [arXiv:2607.09507](https://arxiv.org/abs/2607.09507). No build step or server-side application is required.
+A responsive, static academic website for **DGSfM: Depth-Guided Scale-Aware Global Structure-from-Motion**, styled to match the [Keystone](https://keystone-refine.github.io/) project page. Paper metadata comes from [arXiv:2607.09507](https://arxiv.org/abs/2607.09507). No build step or server-side application is required.
 
 ## Preview
 
@@ -43,6 +43,10 @@ Put assets in `assets/media/` and add entries to `project.media`:
 Media appears in a carousel, one item per slide, in the order listed in `project.media`. Browse using the previous/next buttons, position dots, a horizontal trackpad gesture, or a swipe on mobile. Focus the gallery and use Left/Right arrows or Home/End for keyboard navigation. Controls are hidden for a single item; an empty media list hides the carousel.
 
 Videos use native controls, loop, and play inline. They do not autoplay, and only load when played. Switching slides pauses the previous video. MP4/H.264 is a practical cross-browser choice; WebM is also supported where the browser supports its codec. A poster provides a useful preview. GIFs use an image element. Optimize media before committing it.
+
+### Qualitative results
+
+The comparison grid is built by `gallery.js` from `assets/media/gallery.json` and the panels in `assets/media/qual/`. Both are generated from the paper figures `eth_indoor.png`, `eth_outdoor.png` and `imc21_results.png` with `python scripts/export_gallery.py` (needs Pillow and NumPy). If you replace a figure, update its grid-line positions in that script and run it again.
 
 ### Interactive point clouds
 
@@ -125,8 +129,9 @@ This workspace has not been connected to a GitHub remote or published. Add your 
 ## Dependencies and attribution
 
 - Three.js **0.180.0**, OrbitControls, and PLYLoader are vendored in `assets/vendor/three/`; their MIT license is included. The viewer does not depend on an external CDN.
-- Google Fonts provides DM Sans and Manrope; system fonts are used when unavailable.
-- Layout inspiration: [MILO](https://ac5113.github.io/MILO/). Its images, videos, and research results are not reused.
+- Google Fonts provides Google Sans, Noto Sans and JetBrains Mono; system fonts are used when unavailable.
+- Visual style: [Keystone](https://keystone-refine.github.io/), with a green accent (`--key` in `styles.css`).
+- Original layout inspiration: [MILO](https://ac5113.github.io/MILO/). Its images, videos, and research results are not reused.
 - `demo.js` generates synthetic sample geometry locally.
 - `assets/media/paper-*.png` contains the user's figures from arXiv:2607.09507v1, with links to their original captions on the page.
 
