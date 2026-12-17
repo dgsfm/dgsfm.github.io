@@ -1,6 +1,7 @@
 import { project } from './project.js';
 import { setupMediaCarousel } from './carousel.js';
 import { mountGallery } from './gallery.js';
+import { mountResults } from './results.js';
 
 const byId = id => document.getElementById(id);
 if (project.title) {
@@ -91,6 +92,7 @@ for (const media of project.media) {
   byId('media-gallery').append(figure);
 }
 setupMediaCarousel();
+mountResults(byId('result-table'));
 mountGallery(byId('gallery-grid')).catch(error => {
   console.error(error);
   const message = document.createElement('p');

@@ -24,11 +24,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@500;700&family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261217-keystone-style-5" />
+    <link rel="stylesheet" href="styles.css?v=20261217-keystone-style-8" />
     <script type="importmap">
       { "imports": { "three": "./assets/vendor/three/three.module.min.js" } }
     </script>
-    <script type="module" src="app.js?v=20261217-keystone-style-5"></script>
+    <script type="module" src="app.js?v=20261217-keystone-style-8"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -313,13 +313,13 @@
 
       <section class="wrap" id="results">
         <h2>Quantitative results</h2>
-        <figure class="paper-figure">
-          <img src="assets/media/dgsfm_table1.png" width="1880" height="1456" alt="Table of multi-view camera pose estimation results on ETH3D and IMC2021, comparing DGSfM with other methods across feature and matching front-ends" loading="lazy" />
-          <figcaption><strong>Multi-view camera pose estimation on ETH3D and IMC2021.</strong>
-            Comparison against traditional SfM (incremental (I) and global (G)), feature refinement and dense-matching-based
-            methods (R), monodepth-based approaches (D), and feed-forward 3D reconstruction approaches (F) across different
-            feature and matching front-ends. <a href="https://arxiv.org/html/2607.09507v1#S4.T1">Table 1 from the paper</a></figcaption>
-        </figure>
+        <div id="result-table"></div>
+        <p class="figure-note">
+          Multi-view camera pose estimation on ETH3D and IMC2021; higher is better. Types: incremental (I) and global (G) SfM,
+          feature refinement and dense matching (R), monocular depth (D), feed-forward (F). DGSfM† runs without the
+          Doppelgangers++ module. <span class="rank best">Best</span>, <span class="rank second">second</span> and
+          <span class="rank third">third</span> results are highlighted. <a href="https://arxiv.org/html/2607.09507v1#S4.T1">Table 1 from the paper</a>
+        </p>
       </section>
 
       <section class="wrap" id="qualitative">

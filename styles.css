@@ -82,7 +82,8 @@ h1, h2, h3 { font-family: var(--head); }
 .media-gallery::-webkit-scrollbar { display: none; }
 .media-card { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
 .media-card video, .media-card img, .media-placeholder {
-  display: block; width: 100%; height: clamp(220px, 44vw, 480px); object-fit: contain;
+  display: block; width: 100%; height: auto;
+  aspect-ratio: auto 1268 / 453; /* the GIFs' shape, reserved until the media's own size is known */
   border: 1px solid var(--line); border-radius: 6px; background: #fff;
 }
 .media-placeholder { display: flex; align-items: center; justify-content: center; flex-direction: column; background: #fafbfc; }
@@ -191,12 +192,38 @@ h1, h2, h3 { font-family: var(--head); }
 .paper-figure figcaption { max-width: 820px; margin: 10px auto 0; font-size: 13px; line-height: 1.6; color: var(--muted); text-align: center; }
 .paper-figure figcaption strong { color: var(--ink); font-weight: 600; }
 
+/* Tabs and cards shared by both results sections */
+.result-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; justify-content: center; }
+.result-tabs button { border: 1px solid var(--line-strong); border-radius: 4px; background: #fff; color: var(--ink); font-size: 13px; padding: 4px 11px; }
+.result-tabs button:hover { border-color: var(--ink); }
+.result-tabs button[aria-pressed="true"] { background: #2b2f36; border-color: #2b2f36; color: #fff; }
+.result-card { border: 1px solid var(--line-strong); border-radius: 6px; background: #fff; padding: 16px 18px 14px; }
+
+/* Quantitative results */
+.table-scroll { overflow-x: auto; }
+.scroll-hint { display: none; margin: 0 0 6px; font-size: 12.5px; color: var(--muted); text-align: center; }
+.result-table tbody:not(:last-child) tr:last-child > * { padding-bottom: 10px; }
+.result-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.result-table th, .result-table td { padding: 5px 8px; text-align: center; white-space: nowrap; font-weight: 400; }
+.result-table thead th { font-size: 13px; font-weight: 600; }
+.result-table thead tr:last-child th { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+.result-table thead { border-bottom: 1px solid var(--line-strong); }
+.result-table .start { padding-left: 20px; }
+.result-table th:first-child, .result-table tbody th { text-align: left; }
+.result-table thead tr:last-child th:first-child { text-align: center; }
+.result-table tbody + tbody { border-top: 1px solid var(--line); }
+.result-table .group th { padding-top: 12px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.result-table .value { padding: 3px; font: 13px var(--mono); font-variant-numeric: tabular-nums; }
+.result-table .value.start { padding-left: 20px; }
+.result-table .value span { display: block; padding: 3px 6px; border-radius: 3px; }
+.result-table .ours th { color: var(--key); font-weight: 700; }
+.result-table tbody tr:first-child:not(.group) > * { padding-top: 9px; }
+.result-card .best, .rank.best { background: #fbf0a8; font-weight: 700; }
+.result-card .second, .rank.second { background: #c9e1f3; }
+.result-card .third, .rank.third { background: #f2d6c9; }
+.rank { padding: 1px 6px; border-radius: 3px; color: var(--ink); }
+
 /* Qualitative results */
-.qual-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; justify-content: center; }
-.qual-tabs button { border: 1px solid var(--line-strong); border-radius: 4px; background: #fff; color: var(--ink); font-size: 13px; padding: 4px 11px; }
-.qual-tabs button:hover { border-color: var(--ink); }
-.qual-tabs button[aria-pressed="true"] { background: #2b2f36; border-color: #2b2f36; color: #fff; }
-.qual-card { border: 1px solid var(--line-strong); border-radius: 6px; background: #fff; padding: 16px 18px 14px; }
 .qual-body { display: flex; flex-direction: column; gap: 22px; }
 .qual-grid { display: grid; gap: 10px 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .qual-grid[data-columns="6"] { grid-template-columns: 0.62fr repeat(5, minmax(0, 1fr)); }
@@ -213,7 +240,7 @@ h1, h2, h3 { font-family: var(--head); }
 .qual-context strong { font-size: 13px; font-weight: 600; line-height: 1.3; }
 .qual-more { display: block; margin: 16px auto 0; border: 1px solid var(--line-strong); border-radius: 4px; background: #fff; color: var(--ink); font-size: 13px; padding: 4px 14px; }
 .qual-more:hover { border-color: var(--ink); }
-.qual-caption { max-width: 820px; margin: 10px auto 0; font-size: 13px; line-height: 1.6; color: var(--muted); text-align: center; }
+.qual-caption, .figure-note { max-width: 820px; margin: 10px auto 0; font-size: 13px; line-height: 1.6; color: var(--muted); text-align: center; }
 #gallery-grid { scroll-margin-top: 12px; }
 
 /* BibTeX */
@@ -246,7 +273,11 @@ main { padding-bottom: 56px; }
   .point-viewer { height: 380px; }
   .viewer-hint, .axis-label { display: none; }
   .carousel-controls { gap: 8px; }
-  .qual-card { padding: 12px 10px; }
+  .result-card { padding: 12px 10px; }
+  .scroll-hint { display: block; }
+  /* Method names stay in view while the values scroll. */
+  .result-table tbody tr:not(.group) th, .result-table thead tr:first-child th:first-child { position: sticky; left: 0; z-index: 1; background: #fff; }
+  .result-table .group span { position: sticky; left: 8px; }
   .qual-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .qual-grid[data-columns="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .qual-cell b { font-size: 12px; }

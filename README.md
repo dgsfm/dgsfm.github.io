@@ -44,6 +44,10 @@ Media appears in a carousel, one item per slide, in the order listed in `project
 
 Videos use native controls, loop, and play inline. They do not autoplay, and only load when played. Switching slides pauses the previous video. MP4/H.264 is a practical cross-browser choice; WebM is also supported where the browser supports its codec. A poster provides a useful preview. GIFs use an image element. Optimize media before committing it.
 
+### Quantitative results
+
+The tabbed table comes from the `TABS` list in `results.js`, which holds the numbers of Table 1 in the paper. Best, second and third values are highlighted automatically within each group.
+
 ### Qualitative results
 
 The comparison grid is built by `gallery.js` from `assets/media/gallery.json` and the panels in `assets/media/qual/`. Both are generated from the paper figures `eth_indoor.png`, `eth_outdoor.png` and `imc21_results.png` with `python scripts/export_gallery.py` (needs Pillow and NumPy). If you replace a figure, update its grid-line positions in that script and run it again.

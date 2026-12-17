@@ -1,11 +1,6 @@
 // Qualitative results grouped by dataset, one block per scene. The panels are cut from the paper's figures by
 // scripts/export_gallery.py, which also writes assets/media/gallery.json.
-function el(tag, attributes = {}, ...children) {
-  const node = document.createElement(tag);
-  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
-  node.append(...children);
-  return node;
-}
+import { el } from './dom.js';
 
 const isOurs = (label) => label.startsWith('DGSfM');
 
@@ -25,7 +20,7 @@ export async function mountGallery(root) {
   const response = await fetch('assets/media/gallery.json', { cache: 'no-cache' });
   if (!response.ok) throw new Error(`Could not load the gallery (HTTP ${response.status}).`);
   const { groups } = await response.json();
-  const tabs = el('div', { class: 'qual-tabs', role: 'group', 'aria-label': 'Dataset' });
+  const tabs = el('div', { class: 'result-tabs', role: 'group', 'aria-label': 'Dataset' });
   const body = el('div', { class: 'qual-body' });
   const more = el('button', { class: 'qual-more', type: 'button' });
   const caption = el('p', { class: 'qual-caption' });
@@ -54,5 +49,5 @@ export async function mountGallery(root) {
     if (!expanded) root.scrollIntoView({ block: 'start' });
   });
   build();
-  root.replaceChildren(tabs, el('div', { class: 'qual-card' }, body, more), caption);
+  root.replaceChildren(tabs, el('div', { class: 'result-card' }, body, more), caption);
 }
